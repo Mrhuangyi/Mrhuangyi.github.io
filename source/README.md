@@ -1,1 +1,1 @@
-www.huangyiblog.com
+https://mrhuangyi.github.io

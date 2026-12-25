@@ -14,7 +14,7 @@ timezone:
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: https://huangyiblog.com
+url: https://mrhuangyi.github.io
 root: /
 permalink: :category/:title/
 permalink_defaults:
@@ -99,3 +99,9 @@ search:
 daovoice: false
 daovoice_app_id: 015defa6
 
+math:
+  engine: 'mathjax' # or 'katex'
+  mathjax:
+    # src: custom_mathjax_source
+    config:
+      # MathJax config 
