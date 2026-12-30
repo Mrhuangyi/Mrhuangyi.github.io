@@ -2485,12 +2485,6 @@
 
     <div class="post-spread">
       
-        <!-- Go to www.addthis.com/dashboard to customize your tools -->
-<div class="addthis_inline_share_toolbox">
-  <script type = "text/javascript" src = "//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-5ac1ddccf8800ae7" async = "async" ></script>
-</div>
-
-      
     </div>
   </div>
 
@@ -2883,26 +2877,51 @@
 
 
 
-  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/valine/dist/Valine.min.js"></script>
   
   <script type="text/javascript">
-    var GUEST = ['nick','mail','link'];
-    var guest = 'nick,mail,link';
-    guest = guest.split(',').filter(item=>{
-      return GUEST.indexOf(item)>-1;
-    });
-    new Valine({
-        el: '#comments' ,
-        verify: true,
-        notify: true,
-        appId: 'q8Iy2g5hmWBfyk3asBluc3G6-gzGzoHsz',
-        appKey: 'N2jnTnFkHWAgXgLQkAmlnK9I',
-        placeholder: '😎看了这么多，不想说点什么嘛😉',
-        avatar:'mm',
-        guest_info:guest,
-        pageSize:'10' || 10,
-    });
+    (function () {
+      var GUEST = ['nick', 'mail', 'link'];
+      var guest = 'nick,mail,link'.split(',').filter(function (item) {
+        return GUEST.indexOf(item) > -1;
+      });
+
+      function initValine() {
+        if (!window.Valine) {
+          return;
+        }
+        try {
+          new Valine({
+            el: '#comments',
+            verify: true,
+            notify: true,
+            appId: 'q8Iy2g5hmWBfyk3asBluc3G6-gzGzoHsz',
+            appKey: 'N2jnTnFkHWAgXgLQkAmlnK9I',
+            placeholder: '😎看了这么多，不想说点什么嘛😉',
+            avatar: 'mm',
+            guest_info: guest,
+            pageSize: '10' || 10
+          });
+        } catch (e) {
+          // 评论组件初始化失败不影响页面其它功能
+        }
+      }
+
+      function loadScript(src, onload) {
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = src;
+        script.onload = onload;
+        script.onerror = function () {
+          // 资源加载失败时静默放弃评论模块，不阻塞页面
+        };
+        document.head.appendChild(script);
+      }
+
+      // Valine 依赖 LeanCloud 的 AV 全局对象，必须先加载 av-min.js
+      loadScript('/lib/valine/av-min.js', function () {
+        loadScript('/lib/valine/Valine.min.js', initValine);
+      });
+    })();
   </script>
 
 
@@ -3272,7 +3291,7 @@
         }
       });
     </script>
-    <script type="text/javascript" src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script type="text/javascript" async src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
   
 
 
@@ -3285,7 +3304,30 @@
 
 
 <style>pre.mermaid{text-align:center;overflow-x:auto;}pre.mermaid svg{display:block;margin-left:auto;margin-right:auto;max-width:100%;height:auto;}</style>
-<script src="https://unpkg.com/mermaid@10.9.1/dist/mermaid.min.js"></script>
-<script>if (window.mermaid) { mermaid.initialize({ startOnLoad: true, securityLevel: "loose" }); }</script>
+<script src="/lib/mermaid/mermaid.min.js"></script>
+<script>(function () {
+  if (!window.mermaid) { return; }
+  mermaid.initialize({ startOnLoad: false, securityLevel: "loose" });
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("pre.mermaid"));
+  if (!nodes.length) { return; }
+  var queue = Promise.resolve();
+  var run = function (node) {
+    queue = queue.then(function () { return mermaid.run({ nodes: [node] }); }).catch(function () {});
+  };
+  if (!("IntersectionObserver" in window)) {
+    nodes.forEach(run);
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        run(entry.target);
+      }
+    });
+  }, { rootMargin: "300px 0px" });
+  nodes.forEach(function (node) { observer.observe(node); });
+})();
+</script>
 </body>
 </html>
