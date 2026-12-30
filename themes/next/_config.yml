@@ -403,7 +403,8 @@ changyan:
 # You can get your appid and appkey from https://leancloud.cn
 # more info please open https://valine.js.org
 valine:
-  enable: true # When enable is set to be true, leancloud_visitors is recommended to be closed for the re-initialization problem within different leancloud adk version.
+  # 已停用：LeanCloud 国内版旧接口域名 *.api.lncld.net 已无法解析，评论改用 Giscus
+  enable: false # When enable is set to be true, leancloud_visitors is recommended to be closed for the re-initialization problem within different leancloud adk version.
   appid: q8Iy2g5hmWBfyk3asBluc3G6-gzGzoHsz # your leancloud application appid
   appkey: N2jnTnFkHWAgXgLQkAmlnK9I # your leancloud application appkey
   notify: true # mail notifier , https://github.com/xCss/Valine/wiki
@@ -413,6 +414,23 @@ valine:
   guest_info: nick,mail,link # custom comment header
   pageSize: 10 # pagination size
   visitor: false # leancloud-counter-security is not supported for now. When visitor is set to be true, appid and appkey are recommended to be the same as leancloud_visitors' for counter compatibility. Article reading statistic https://valine.js.org/visitor.html
+
+# Giscus comments (GitHub Discussions)
+# 使用前需要在仓库里：1) Settings → Features 勾选 Discussions；
+# 2) 安装 giscus GitHub App：https://github.com/apps/giscus
+# repo_id / category_id 可在 https://giscus.app 输入仓库后获得
+# （也可由 https://giscus.app/api/discussions/categories?repo=owner/repo 获取 分类 id）
+giscus:
+  enable: true
+  repo: Mrhuangyi/Mrhuangyi.github.io
+  repo_id: 'MDEwOlJlcG9zaXRvcnkxMjcyNzU4ODY='          # data-repo-id
+  category: Announcements
+  category_id: 'DIC_kwDOB5YTbs4DOu76'      # data-category-id
+  mapping: pathname    # 按文章路径匹配 Discussion
+  reactions_enabled: 1
+  input_position: top
+  theme: preferred_color_scheme
+  lang: zh-CN
 
 # Support for youyan comments system.
 # You can get your uid from http://www.uyan.cc

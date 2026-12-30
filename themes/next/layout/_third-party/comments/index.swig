@@ -5,4 +5,5 @@
 {% include 'livere.swig' %}
 {% include 'changyan.swig' %}
 {% include 'gitment.swig' %}
+{% include 'giscus.swig' %}
 {% include 'valine.swig' %}

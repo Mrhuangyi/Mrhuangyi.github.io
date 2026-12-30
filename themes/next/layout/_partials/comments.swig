@@ -62,6 +62,10 @@
       {% endif %}
     </div>
 
+  {% elseif theme.giscus.enable and theme.giscus.repo_id and theme.giscus.category_id %}
+    <div class="comments" id="comments">
+    </div>
+
   {% elseif theme.valine.appid and theme.valine.appkey %}
     <div class="comments" id="comments">
     </div>
