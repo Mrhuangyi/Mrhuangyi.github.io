@@ -18,6 +18,6 @@
         }
       });
     </script>
-    <script type="text/javascript" src="{{ theme.mathjax.cdn }}"></script>
+    <script type="text/javascript" async src="{{ theme.mathjax.cdn }}"></script>
   {% endif %}
 {% endif %}

@@ -367,8 +367,8 @@ font:
 
 # MathJax Support
 mathjax:
-  enable: false
-  per_page: false
+  enable: true
+  per_page: true
   cdn: //cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML
 
 # Han Support docs: https://hanzi.pro/
@@ -452,7 +452,8 @@ gitment:
 # Warning: JiaThis does not support https.
    jiathis: true
   ##uid: Get this uid from http://www.jiathis.com/
-add_this_id: ra-5ac1ddccf8800ae7
+# add_this_id 已停用：s7.addthis.com 域名无法解析，脚本会一直挂起并拖慢页面加载
+#add_this_id: ra-5ac1ddccf8800ae7
 
 # Share
 #duoshuo_share: true

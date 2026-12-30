@@ -27,7 +27,11 @@ archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
-skip_render: README.md
+# source/lib 下是自托管的第三方静态库（mermaid、valine 等），
+# Hexo 内置了 js→js 的 plain 渲染器，不排除的话会被当作页面再跑一遍 nunjucks 模板渲染
+skip_render:
+  - README.md
+  - 'lib/**'
 
 # Writing
 new_post_name: :title.md # File name of new posts
