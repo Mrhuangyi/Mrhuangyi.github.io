@@ -427,7 +427,8 @@ giscus:
   category: Announcements
   category_id: 'DIC_kwDOB5YTbs4DOu76'      # data-category-id
   mapping: pathname    # 按文章路径匹配 Discussion
-  reactions_enabled: 1
+  # 关闭表情回应：Giscus 的「0 个表情」区块固定渲染在评论框最上方并居中，位置不协调且无法移动
+  reactions_enabled: 0
   input_position: top
   theme: preferred_color_scheme
   lang: zh-CN
