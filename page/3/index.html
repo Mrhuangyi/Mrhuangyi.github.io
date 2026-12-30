@@ -536,16 +536,6 @@
 
           
             
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/题解集/字节跳动提前批第二批笔试题/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/题解集/字节跳动提前批第二批笔试题/" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
           
 
           
@@ -720,16 +710,6 @@
 
           
             
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/算法和数据结构/ArrayList源码阅读/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/算法和数据结构/ArrayList源码阅读/" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
           
 
           
@@ -901,16 +881,6 @@
           
 
           
-            
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/业务开发/redis数据结构入门/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/业务开发/redis数据结构入门/" itemprop="commentCount"></span>
-                </a>
-              </span>
             
           
 
@@ -1091,16 +1061,6 @@
 
           
             
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/译文集/一个成功的git分支模型/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/译文集/一个成功的git分支模型/" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
           
 
           
@@ -1274,16 +1234,6 @@
 
           
             
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/随笔/为什么我说考验人性多半会令你失望/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/随笔/为什么我说考验人性多半会令你失望/" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
           
 
           
@@ -1330,7 +1280,7 @@
           
             <div class="post-gallery-row">
               <a class="post-gallery-img fancybox"
-                 href="http://huangyiblog.com/kaoyanrenxing.jpeg" rel="gallery_cmy9pzv9y005a82n66twtx7ej"
+                 href="http://huangyiblog.com/kaoyanrenxing.jpeg" rel="gallery_cmy9r4rm80056u7n6oxvmw5d1"
                  itemscope itemtype="http://schema.org/ImageObject" itemprop="url">
                 <img src="http://huangyiblog.com/kaoyanrenxing.jpeg" itemprop="contentUrl"/>
               </a>
@@ -1470,16 +1420,6 @@
           
 
           
-            
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/业务开发/如何为Nginx服务器配置ssl证书/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/业务开发/如何为Nginx服务器配置ssl证书/" itemprop="commentCount"></span>
-                </a>
-              </span>
             
           
 
@@ -1931,52 +1871,25 @@
 
 
 
-  
-  <script type="text/javascript">
-    (function () {
-      var GUEST = ['nick', 'mail', 'link'];
-      var guest = 'nick,mail,link'.split(',').filter(function (item) {
-        return GUEST.indexOf(item) > -1;
-      });
 
-      function initValine() {
-        if (!window.Valine) {
-          return;
-        }
-        try {
-          new Valine({
-            el: '#comments',
-            verify: true,
-            notify: true,
-            appId: 'q8Iy2g5hmWBfyk3asBluc3G6-gzGzoHsz',
-            appKey: 'N2jnTnFkHWAgXgLQkAmlnK9I',
-            placeholder: '😎看了这么多，不想说点什么嘛😉',
-            avatar: 'mm',
-            guest_info: guest,
-            pageSize: '10' || 10
-          });
-        } catch (e) {
-          // 评论组件初始化失败不影响页面其它功能
-        }
-      }
-
-      function loadScript(src, onload) {
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = src;
-        script.onload = onload;
-        script.onerror = function () {
-          // 资源加载失败时静默放弃评论模块，不阻塞页面
-        };
-        document.head.appendChild(script);
-      }
-
-      // Valine 依赖 LeanCloud 的 AV 全局对象，必须先加载 av-min.js
-      loadScript('/lib/valine/av-min.js', function () {
-        loadScript('/lib/valine/Valine.min.js', initValine);
-      });
-    })();
+  <script src="https://giscus.app/client.js"
+          data-repo="Mrhuangyi/Mrhuangyi.github.io"
+          data-repo-id="MDEwOlJlcG9zaXRvcnkxMjcyNzU4ODY="
+          data-category="Announcements"
+          data-category-id="DIC_kwDOB5YTbs4DOu76"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
   </script>
+
+
 
 
 

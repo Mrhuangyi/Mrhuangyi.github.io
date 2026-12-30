@@ -536,16 +536,6 @@
 
           
             
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/算法和数据结构/红黑树简介/#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count valine-comment-count" data-xid="/算法和数据结构/红黑树简介/" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
           
 
           
@@ -592,7 +582,7 @@
           
             <div class="post-gallery-row">
               <a class="post-gallery-img fancybox"
-                 href="https://gss1.bdstatic.com/-vo3dSag_xI4khGkpoWK1HF6hhy/baike/w%3D268%3Bg%3D0/sign=e51aebc244086e066aa8384d3a331cc9/9358d109b3de9c828cdb8e7c6481800a18d84382.jpg" rel="gallery_cmy9pzvb3005t82n67uq0giz3"
+                 href="https://gss1.bdstatic.com/-vo3dSag_xI4khGkpoWK1HF6hhy/baike/w%3D268%3Bg%3D0/sign=e51aebc244086e066aa8384d3a331cc9/9358d109b3de9c828cdb8e7c6481800a18d84382.jpg" rel="gallery_cmy9r4rms005ku7n6lotq9byy"
                  itemscope itemtype="http://schema.org/ImageObject" itemprop="url">
                 <img src="https://gss1.bdstatic.com/-vo3dSag_xI4khGkpoWK1HF6hhy/baike/w%3D268%3Bg%3D0/sign=e51aebc244086e066aa8384d3a331cc9/9358d109b3de9c828cdb8e7c6481800a18d84382.jpg" itemprop="contentUrl"/>
               </a>
@@ -1171,52 +1161,25 @@
 
 
 
-  
-  <script type="text/javascript">
-    (function () {
-      var GUEST = ['nick', 'mail', 'link'];
-      var guest = 'nick,mail,link'.split(',').filter(function (item) {
-        return GUEST.indexOf(item) > -1;
-      });
 
-      function initValine() {
-        if (!window.Valine) {
-          return;
-        }
-        try {
-          new Valine({
-            el: '#comments',
-            verify: true,
-            notify: true,
-            appId: 'q8Iy2g5hmWBfyk3asBluc3G6-gzGzoHsz',
-            appKey: 'N2jnTnFkHWAgXgLQkAmlnK9I',
-            placeholder: '😎看了这么多，不想说点什么嘛😉',
-            avatar: 'mm',
-            guest_info: guest,
-            pageSize: '10' || 10
-          });
-        } catch (e) {
-          // 评论组件初始化失败不影响页面其它功能
-        }
-      }
-
-      function loadScript(src, onload) {
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = src;
-        script.onload = onload;
-        script.onerror = function () {
-          // 资源加载失败时静默放弃评论模块，不阻塞页面
-        };
-        document.head.appendChild(script);
-      }
-
-      // Valine 依赖 LeanCloud 的 AV 全局对象，必须先加载 av-min.js
-      loadScript('/lib/valine/av-min.js', function () {
-        loadScript('/lib/valine/Valine.min.js', initValine);
-      });
-    })();
+  <script src="https://giscus.app/client.js"
+          data-repo="Mrhuangyi/Mrhuangyi.github.io"
+          data-repo-id="MDEwOlJlcG9zaXRvcnkxMjcyNzU4ODY="
+          data-category="Announcements"
+          data-category-id="DIC_kwDOB5YTbs4DOu76"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
   </script>
+
+
 
 
 
